@@ -1,0 +1,65 @@
+Here’s a compact terms list you can paste into a doc and expand later if you want.
+
+***
+
+## Core ML and LLM Terms
+
+- **Neural network** – A function made of layers of connected “neurons” (weights) that transform inputs into outputs, trained by adjusting weights to reduce error on examples.[1]
+- **Deep learning** – Using neural networks with many layers to learn complex patterns from data such as images, audio, and text.[1]
+- **Transformer** – A deep neural network architecture that processes all tokens in parallel using self‑attention instead of step‑by‑step recurrence.[2][3][4]
+- **Token** – A small unit of text (word or subword) that models actually see; input text is split into tokens before being processed.[5][6]
+- **Embedding** – A vector representation of a token, sentence, or document that captures its meaning in a way neural networks can work with.[6][4][2]
+- **LLM (Large Language Model)** – A large transformer model trained on huge text datasets to predict the next token and generate text, answer questions, or write code.[3][7]
+- **Prompt** – The text you feed into an LLM (including instructions, context, and question) to guide what it generates.[5][3]
+- **Hallucination** – When an AI model generates information that is not true or not supported by its input/context.[8]
+
+***
+
+## RAG (Retrieval‑Augmented Generation) Terms
+
+- **RAG (Retrieval‑Augmented Generation)** – An approach that retrieves relevant external documents and feeds them as context to an LLM so answers are grounded in up‑to‑date or custom data.[9][10][11][12][13]
+- **Retriever** – The component that finds relevant chunks of text (often via a vector database) for a given query.[10][11][9]
+- **Generator** – The LLM that reads the user question plus retrieved context and produces the final answer.[9][10]
+- **Chunking** – Splitting long documents into smaller pieces (chunks) so they can be embedded and retrieved effectively.[14][15][16]
+- **Semantic search** – Search that uses embeddings and similarity in vector space to find text with similar meaning, not just matching keywords.[17][18][8]
+- **Vector database / index** – A data structure that stores embeddings and supports fast similarity search (e.g., FAISS).[11][19][20][9]
+- **Context window** – The maximum number of tokens an LLM can read at once (prompt plus generated output).[11][5]
+- **Grounding** – Ensuring the model’s answer is supported by retrieved data instead of just its internal “memory.”[10][9][11]
+
+***
+
+## Practical Implementation Terms (Project‑Specific)
+
+- **SentenceTransformers** – A library and family of models that turn sentences or text chunks into embeddings for semantic search.[18][17]
+- **FAISS** – A library for efficient similarity search over vectors, used to implement the retrieval step in local RAG.[19][20][21]
+- **Gradio** – A Python library for quickly building web UIs (text boxes, buttons, etc.) around ML models and functions.[22][23][24]
+- **Pipeline (Transformers)** – A high‑level helper from Hugging Face that bundles tokenization, model inference, and decoding for tasks like text generation.[25][26][5]
+
+[1](https://developers.google.com/machine-learning/glossary)
+[2](https://deepai.org/machine-learning-glossary-and-terms/transformer-neural-network)
+[3](https://www.intercom.com/blog/ai-glossary/)
+[4](https://www.giskard.ai/glossary/transformer-neural-network)
+[5](https://huggingface.co/docs/transformers/main/glossary)
+[6](https://poloclub.github.io/transformer-explainer/)
+[7](https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/PjHp_Q5hmOMaZd5itA8Ftg/Gen-AI-LLM-Glossary.pdf)
+[8](https://innerstaterag.com/rag-glossary)
+[9](https://www.databricks.com/glossary/retrieval-augmented-generation-rag)
+[10](https://www.promptingguide.ai/research/rag)
+[11](https://www.nvidia.com/en-us/glossary/retrieval-augmented-generation/)
+[12](https://en.wikipedia.org/wiki/Retrieval-augmented_generation)
+[13](https://docs.langchain.com/oss/python/langchain/rag)
+[14](https://launchdarkly.com/blog/llm-rag-tutorial/)
+[15](https://unstructured.io/blog/chunking-for-rag-best-practices)
+[16](https://successive.tech/blog/rag-models-optimizing-text-input-chunking-splitting-strategies)
+[17](https://sbert.net)
+[18](https://www.sbert.net/docs/sentence_transformer/pretrained_models.html)
+[19](https://github.com/facebookresearch/faiss/wiki/getting-started)
+[20](https://www.myscale.com/blog/mastering-faiss-python-step-by-step-guide/)
+[21](https://www.pingcap.com/article/mastering-faiss-vector-database-a-beginners-handbook/)
+[22](https://www.gradio.app/guides/quickstart)
+[23](https://www.gradio.app/guides/four-kinds-of-interfaces)
+[24](https://pyimagesearch.com/2025/02/03/introduction-to-gradio-for-building-interactive-applications/)
+[25](https://huggingface.co/docs/transformers/en/llm_tutorial)
+[26](https://huggingface.co/docs/transformers/en/pipeline_tutorial)
+[27](https://lakefs.io/blog/rag-tools/)
+[28](https://www.neelnanda.io/mechanistic-interpretability/glossary)

@@ -1,0 +1,100 @@
+AI Course Project Log
+Day 1 – Vision Classifier Foundations
+Set up Python virtual environment ai_env and installed core libraries: torch, torchvision, torchaudio, numpy, pillow, matplotlib, gradio, scikit-learn.
+​
+
+Built a basic image classifier using a pretrained CNN (from torchvision.models) and tested it on a few sample images to verify inference works end to end.
+​
+
+Created an initial Gradio interface to upload an image and display the predicted class label and confidence.
+​
+
+Day 2 – Custom Image Classifier + UI
+Organized project structure into clear files for model loading, data utilities, and the Gradio app for image classification.
+​
+
+Implemented a custom image classifier (e.g., fine‑tuning or using a different backbone) and wired it into the same UI so predictions are easy to compare.
+​
+
+Improved the Gradio app layout to make the prediction display cleaner and more user‑friendly.
+​
+
+Day 3 – Project Polish (README + requirements)
+Wrote a concise README.md explaining how to set up the environment, run the classifier, and use the UI.
+​
+
+Created a requirements.txt (including torch, torchvision, torchaudio, numpy, pillow, matplotlib, gradio, scikit-learn) so the project can be installed easily on another machine.
+​
+
+Verified that a fresh clone + pip install -r requirements.txt + run script works in the ai_env environment.
+​
+
+Day 4 – Intro to LLMs and RAG (Concepts + Tiny Generator)
+Reviewed what LLMs are (large transformer models trained for next‑token prediction) and how they differ from the smaller transformer classifiers previously used.
+​
+
+Learned the RAG pattern: retrieve relevant text via embeddings, augment the prompt with that context, then generate an answer with an LLM.
+​
+
+Wrote quick_llm_generate.py using transformers.pipeline("text-generation", model="gpt2") to generate small completions to prompts about neural networks and study tips.
+​
+
+Day 5 – Embeddings + FAISS Prototype
+Installed and tested sentence-transformers with the "all-MiniLM-L6-v2" model to convert sentences into vector embeddings.
+​
+
+Installed faiss-cpu and created mini_embed_test.py to index a small list of sentences and retrieve the top‑k most similar ones to a query using IndexFlatL2.
+​
+
+Confirmed semantic search was working by querying about RAG and seeing the RAG‑related sentence returned at the top.
+​
+
+Day 6 – First Local RAG over Notes (CLI)
+Created a notes file (e.g., notes_rag.txt) containing personal notes about CS/ML topics to serve as the RAG knowledge base.
+​
+
+Implemented simple_chunker.py with a regex‑based sentence splitter and a chunk_text function that groups a few sentences into chunks, following basic RAG chunking practices.
+​
+
+Built mini_rag_local.py:
+
+Loaded notes and chunked them into ~15 chunks.
+
+Embedded chunks with SentenceTransformers and indexed them in FAISS.
+
+Loaded a text-generation pipeline with gpt2 as the generator.
+
+Implemented retrieve(query, k) and answer_question(query) to: retrieve top‑k chunks, build a “Context + Question” prompt, and generate an answer.
+​
+
+Added a simple CLI loop asking: Ask a question about your notes (or 'quit'): so questions like “What are planes good for?” return retrieved context and an answer.
+​
+
+Day 7 – Troubleshooting Big Models and Cache Cleanup
+Attempted to swap the generator model to "MiniMaxAI/MiniMax-M2.1" and discovered issues related to Triton and FP8 quantization on the current setup.
+​
+
+Learned that large models like MiniMax M2.1 are intended for multi‑GPU/datacenter setups and are hard to run with simple pipeline(...) on a single Windows machine.
+​
+
+Reverted the generator to a smaller model (gpt2) and simplified generation arguments to use only max_new_tokens and deterministic decoding to avoid dtype and truncation errors.
+​
+
+Freed disk space by deleting the cached MiniMax M2.1 weights from the Hugging Face cache (using the cache path under C:\Users\grady\.cache\huggingface\hub\ or the huggingface-cli delete-cache tool).
+​
+
+Day 8 – Gradio RAG UI
+Confirmed answer_question works reliably in the terminal with gpt2 and no dtype conflicts.
+​
+
+Added rag_with_context(query) in mini_rag_local.py returning (context, answer) so it can be reused by the UI layer.
+​
+
+Created mini_rag_gradio.py using gradio.Blocks:
+
+Textbox for the question, “Ask” button, and two output textboxes: one for “Retrieved Chunks” and one for “Model Answer”.
+
+Connected the button to a ui_rag function that calls rag_with_context and returns both context and answer.
+​
+
+Launched the Gradio app locally and successfully asked questions like “What are planes good for?” through the browser, seeing both retrieved chunks and model answers in the UI.
